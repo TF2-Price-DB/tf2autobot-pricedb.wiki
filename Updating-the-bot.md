@@ -1,8 +1,3 @@
-# Join Discord server to get notified
-Make sure you've joined the [TF2Autobot Discord server](https://discord.gg/ZrVT7mc) and head over to [`#🆚roles`](https://discordapp.com/channels/664971400678998016/719391430669500447/721533052890644511) channel and react to the first message to get notified whenever an update has been released! Make sure to also join the [PriceDB discord server](https://discord.com/invite/7H2bceTgQK) as well!
-
-<div align="center"><img src="https://user-images.githubusercontent.com/47635037/88795539-c8c65580-d1d2-11ea-993e-4161083b3e36.PNG" alt="update-noti" style="display:block;margin-left:auto;margin-right:auto;width:400px;height:250px;"></div>
-
 # Updating the bot
 ## Downloading & installing the newest version
 Updating the bot is the same for both Windows and Linux.
