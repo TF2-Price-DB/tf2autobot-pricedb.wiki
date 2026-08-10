@@ -39,12 +39,12 @@ An experiment conducted by <a href="https://github.com/SkiLEXx">@SkiLEXx</a> tha
 
 <div align="center"><img src="https://cdn.discordapp.com/attachments/666909760666468377/773688421943083018/unknown.png" alt="Bot2" style="display: block; margin-left: auto; margin-right: auto;"></div>
 
-Based on the results above, you're about to expect that this will happen sometimes. Most autoprice=true items will be affected by this kind of listings disappearing, because at some point prices.tf burst to update multiple items prices and maybe got rate-limited on backpack.tf.
+Based on the results above, this can happen when a large number of listings or price updates are processed and backpack.tf rate-limits activity. Let the bot recover or restart it if the issue persists.
 </p>
 </details>
 
 ## How much does bot count a Craftable weapon as? 0.05 or 0.11 ref?
-All craft weapons listed [here](https://github.com/idinium96/tf2autobot/blob/master/src/lib/data.ts#L171-L454) and uncraft weapons [here](https://github.com/idinium96/tf2autobot/blob/master/src/lib/data.ts#L316-L454) (if you set `miscSettings.weaponsAsCurrency.withUncraft` to `true`) are counted as 0.05 ref **IF** you set `miscSettings.weaponsAsCurrency.enable` as `true` and you did not add that particular item in your price list.
+Craft weapons, and uncraft weapons when `miscSettings.weaponsAsCurrency.withUncraft` is `true`, are counted as 0.05 ref when `miscSettings.weaponsAsCurrency.enable` is enabled and the item has not been manually added to the pricelist.
 
 If you set `miscSettings.weaponsAsCurrency.enable` to `true` AND you manually add and set the price, it will not count as 0.05 ref, instead will follow your manually set prices.
 
@@ -124,7 +124,7 @@ When you're applying your custom messages, make sure to always obey the JSON for
 What it looks like in your options.json file:
 
 <b>options.json</b>
-<code>"customMessage.success": "/quote ✅Success! The offer went through successfully. Want a bot like this? Visit: https://github.com/TF2-Price-DB/tf2autobot-pricedb.git and join our Discord Server: https://discord.com/invite/7H2bceTgQK\n\nFeel free to leave +rep!\nSteam: https://steamcommunity.com/id/IdiNium-Fumino/\nThanks!",</code>
+<code>"customMessage.success": "/quote ✅ Success! The offer went through successfully.\n\nThanks for trading!",</code>
 
 </p>
 </details>

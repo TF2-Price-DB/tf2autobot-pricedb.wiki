@@ -8,7 +8,7 @@ If it's your first time using the bot, feel free to use this config generator:
 It will guide you through the configuration and give explanations. You can also read about the individual settings later on this page.
 
 Once you selected everything on the config generator to your liking, you can download the `options.json` file and replace the default `options.json` which was created when running your bot for the first time.
-The file can be found in `~/tf2autobot/files/<STEAM_ACCOUNT_NAME>/` folder.
+The file can be found in your bot installation at `files/<STEAM_ACCOUNT_NAME>/options.json` (for the installer default, `~/tf2autobot-pricedb/files/<STEAM_ACCOUNT_NAME>/options.json` on Linux).
 
 **Only for advanced users:**\
 If you haven't started the bot yet, you will have to create the directory yourself which is only advisable for advanced users because it can lead to mistakes.\
@@ -17,7 +17,7 @@ Inside the root directory created a folder called `files` and inside that folder
 ## Using the manual method
 If you don't want to use the config generator for the initial setup of your `options.json` file you can do it manually.
 
-To do so you can either start up the bot for the first time, which will create your `options.json` file located in `~/tf2autobot/files/<STEAM_ACCOUNT_NAME>/` folder and then edit this file yourself by using the explanations for the variables on this page.
+To do so you can either start up the bot for the first time, which will create `files/<STEAM_ACCOUNT_NAME>/options.json`, and then edit this file yourself using the explanations on this page.
 
 Or if you are an advanced user you can obtain the template from [`here`](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Library#optionsjson-content-) and continue to create the appropriate folders using the method described above.
 
@@ -26,7 +26,7 @@ Or if you are an advanced user you can obtain the template from [`here`](https:/
 After the initial setup and creation of your `options.json` file you might want to edit some things. You can do so by opening the file and editing the variables.
 
 Remember:
-This file was generated after you ran your bot for the first time. The file can be found in `~/tf2autobot/files/<STEAM_ACCOUNT_NAME>/` folder. 
+This file was generated after you ran your bot for the first time. It is located at `files/<STEAM_ACCOUNT_NAME>/options.json`.
 
 Click [`here`](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Library#optionsjson-content-) to view the content.
 
@@ -294,16 +294,43 @@ property: `.pricecheckAfterTrade`
 To set your ECP text to bold you would change the below in your `options.json`:
 
 ```json
-"ecp": {
-    "useBoldChars": true,
-    "useWordSwap": true
+"miscSettings": {
+    "ecp": {
+        "useBoldChars": true,
+        "useWordSwap": true
+    }
 }
 ```
 
 | Option | Type | Default | Description |
 | :----: | :--: | :-----: | :---------- |
-| `ecp.useBoldChars` | `boolean` | `true` | Set to `true` if you want to have the ECP characters to be bold on the listing. |
-| `ecp.useWordSwap` | `boolean` | `true` | Set to `true` if you want to switch from specialised_killstreak_name to specks_name |
+| `miscSettings.ecp.useBoldChars` | `boolean` | `true` | Set to `true` if you want to have the ECP characters to be bold on the listing. |
+| `miscSettings.ecp.useWordSwap` | `boolean` | `true` | Set to `true` if you want to switch from specialised_killstreak_name to specks_name |
+
+### PriceDB Store / crit.tf
+
+To enable the PriceDB Store integration, set `PRICEDB_STORE_API_KEY` in `ecosystem.json` and add the following under `miscSettings`:
+
+```json
+"pricedbStore": {
+    "enable": true,
+    "enableInventoryRefresh": true
+}
+```
+
+Use `%pricedb_store%` in a listing message to show the friendly store URL. See [Commands](Other-commands) for the available crit.tf administrator commands.
+
+### Mannco.store
+
+To use Mannco.store, set `MANNCO_STORE_API_KEY` in `ecosystem.json` and enable the following under `miscSettings`:
+
+```json
+"manncoStore": {
+    "enable": true
+}
+```
+
+Mannco listings and buy orders use the pricelist's `sellUsd` and `buyUsd` values in USD cents. See [Commands](Other-commands) for the current Mannco.store commands and confirmation requirements.
 
 ---
 
@@ -416,11 +443,11 @@ Sub-property: `.partialPrice` - related to [`pricelist.partialPriceUpdate`](#--p
 Parent property key: `pricelist`
 
 ### - Partial price update 🔁 [^](#optionsjson-structure)
-property: `.partialPriceUpdate`
+property: `pricelist.partialPriceUpdate`
 
 | Option | Type | Default | Description |
 | :----: | :--: | :-----: | :---------- |
-| `.enable` | `boolean` | `false`  | By default, this feature is disabled. Read more about this [here](https://github.com/TF2Autobot/tf2autobot/pull/520). |
+| `.enable` | `boolean` | `true`  | Enables PriceDB's partial-price-update protection. Disable it only if you do not want queued purchase protection. |
 | `.thresholdInSeconds` | `integer` | `604800`  | Default value is 7 days. Minimum you can set here is only 1 day (86400 seconds). |
 | `.excludeSKU` | `string[]` | `[]`  | By default, this value is an empty string, but Mann Co. Supply Crate Key will always excluded. |
 

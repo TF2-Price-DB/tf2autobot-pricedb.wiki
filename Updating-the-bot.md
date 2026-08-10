@@ -1,47 +1,37 @@
-# Updating the bot
-## Downloading & installing the newest version
-Updating the bot is the same for both Windows and Linux.
+# Updating PriceDB Autobot
 
-Open up a command prompt or terminal/ssh window and navigate to your `tf2autobot` folder
+Back up your `ecosystem.json` and `files/<STEAM_ACCOUNT_NAME>/` directory before updating.
 
-`cd path/to/tf2autobot` OR just `cd tf2autobot` if you follow the instructions in [Downloading the bot on Linux](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Downloading-the-bot-on-Linux).
+## In-app update: 5.16.x and newer
 
-If your bot is installed on the Desktop you will use
+`!updaterepo` can update a bot that is running **5.16.x or newer**, was installed from a Git clone, and is managed by PM2. It is not available for older installations or non-cloned deployments.
 
-`cd Desktop/tf2autobot`
-(or in Linux/VPS, you probably installed it right in the username directory, so it will be `cd tf2autobot` right after you log in to your machine)
+## Manual update
 
-It is recommended to first delete the `node_modules` and `dist` folders.
+Manual updating is required to bridge an installation below 5.16.x to a current version, and remains the fallback when `!updaterepo` is unavailable.
 
-- On Windows, simply right-click and delete it (or run `rmdir /s /q node_modules dist` on the CMD).
-- On Linux, use `rm -rf node_modules dist` while inside your tf2autobot directory.
+Stop the bot, open a terminal in its installation folder, and rebuild it:
 
-After that, you will need to pull the latest changes and install the newest version by typing
+```bash
+# Linux
+rm -rf dist node_modules
+git pull --prune
+npm ci --no-audit
+npm run build
+pm2 restart ecosystem.json --update-env
+pm2 save
+```
 
-`git reset HEAD --hard && git pull --prune && npm install --no-audit && npm run build`
+```powershell
+# Windows Command Prompt
+rmdir /s /q dist node_modules
+git pull --prune
+npm ci --no-audit
+npm run build
+pm2 restart ecosystem.json --update-env
+pm2 save
+```
 
-## Updating the environment file - ecosystem.json
+Do not use `git reset --hard` as routine update guidance: it discards local changes. Resolve or back up intentional changes first.
 
-Some updates introduce new variables to your environment file which add new and improved features to your bot.
-You must update your environment file with the newly added variables for everything to function properly. 
-
-To do that you should check out the updated environment files for [.env](https://github.com/TF2-Price-DB/tf2autobot-pricedb/blob/master/template.env) or [ecosystem.json](https://github.com/TF2-Price-DB/tf2autobot-pricedb/blob/master/template.ecosystem.json) depending on what you are using to run your bot.
-
-Once you have the respective file open, it's usually recommended to copy-paste it into your existing environment file and fill everything out. 
-If you know the exact variables that were changed/added since the last time you updated the bot and your environment file, you can feel free to only copy-paste those into your existing environment file.
-
-If you run the bot with PM2, make sure to update it with:
-https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Running-the-bot-on-Linux#restarting-the-bot-when-you-make-changes-to-your-ecosystemjson
-
-## Updating the configuration file - options.json
-Some updates also introduce new variables to your options.json file located in `~/tf2autobot/files/<STEAM_ACCOUNT_NAME>/`.
-You must update your configuration file with the newly added variables mentioned in the release notes. Sometimes it's also necessary to remove old variables.
-
-Please make sure to read the release notes carefully. Otherwise your bot might not function properly.
-
-## You are all set!
-Now all you have to do is restart your bot and you will be running the newest version including all the new variables.
-
-# Possible errors
-You have unstaged changes, meaning that you have modified a file in the repository. To get rid of these changes, use `git reset HEAD --hard`. 
-Please note that this will delete all changes, if you have code you wish to keep, create a fork/copy of the repository on GitHub, and commit your changes to it.
+After every update, compare your `ecosystem.json` with the current [`template.ecosystem.json`](https://github.com/TF2-Price-DB/tf2autobot-pricedb/blob/master/template.ecosystem.json), review the current [options reference](Configure-your-options.json-file), and check `pm2 logs` after restarting.

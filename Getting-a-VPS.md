@@ -2,17 +2,17 @@ This page will go through how to get and set up a Linux server that can be onlin
 
 # Virtual Private Server (VPS)
 
-You can get a VPS from many different providers, but I recommend getting one from DigitalOcean OR Hetzner.
-- DigitalOcean: register with [this link](https://m.do.co/c/7c67dfa5b401) and get $100 that expires after 2 months.
-- Hetzner: register with [this link](https://hetzner.cloud/?ref=68H4N0lNcT1W) and get free €20 (I am not sure for how long. Some said for 1.5 months) – If you take the [CX11](https://www.hetzner.com/cloud) plan, you can use it for up to 8 months (depends on your country VAT and etc)
+You can get a VPS from many providers. [DigitalOcean](https://www.digitalocean.com/) and [Hetzner](https://www.hetzner.com/cloud/) are examples, but choose a provider, region, and plan that suit your budget and privacy requirements. Plans, availability, and prices change frequently, so check the provider directly.
 
-**If you don't have any Credit/Debit Card, Paypal account or you don't have an access to get one, I can help you to get one for your Team Fortress 2 pure. [Click here](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/IdiNium-VPS-Services) to see the available services.**
+PriceDB does not sell, broker, or administer VPS services. You are responsible for the host account, server access, backups, and operating-system updates.
+
+After creating the server, install PriceDB Autobot with the [Linux installer](Downloading-the-bot-on-Linux). The detailed SSH and server-hardening guidance below remains available if you need it.
 
 The next thing that you need to do once you've created an account:
-- [DigitalOcean](https://m.do.co/c/7c67dfa5b401):
+- [DigitalOcean](https://www.digitalocean.com/):
 	1. Click on **Create** button > **Droplets**.
-	2. Select the highest Ubuntu LTS, (20.04) x64 (as of writing this).
-	3. Select the Basic $5/month plan.
+	2. Select a current Ubuntu LTS x64 image.
+	3. Select a plan with sufficient memory and CPU for your expected workload.
 	4. Choose a region in which the VPS will be located.
 	5. [Generate your SSH key](#generating-your-ssh-key).
 	6. On **Authentication** section, select **SSH Keys** and click on **New SSH Key**.
@@ -21,11 +21,11 @@ The next thing that you need to do once you've created an account:
 	9. No volume or backups is needed.
 	10. Click on "Create" to create the VPS.
 	11. Complete all steps in [Connecting to your VPS](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Getting-a-VPS#connecting-to-your-vps) and [Initial Setup for your VPS](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Getting-a-VPS#initial-setup-of-your-vps) sections.
-- [Hetzner](https://hetzner.cloud/?ref=68H4N0lNcT1W):
+- [Hetzner](https://www.hetzner.com/cloud/):
 	1. Click **+ NEW PROJECT** > Input a project name, example `tf2autobot` > Click on the `tf2autobot` project > Click on **ADD SERVER**.
 	2. Choose a region in which the VPS will be located.
-	3. Select the highest Ubuntu LTS, (20.04) x64 (as of writing this).
-	4. Select the CX11 plan - €2.49/month (0% VAT).
+	3. Select a current Ubuntu LTS x64 image.
+	4. Select a plan with sufficient memory and CPU for your expected workload.
 	5. Ignore Volume, Network, and Additional features sections.
 	6. [Generate your SSH key](#generating-your-ssh-key)
 	7. Click on **+ADD SSH KEY** and paste your **SSH Public Key** and click **ADD SSH KEY**

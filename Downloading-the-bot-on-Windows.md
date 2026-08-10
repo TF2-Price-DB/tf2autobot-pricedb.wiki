@@ -1,5 +1,14 @@
-This page will go through how to download the bot and other required tools on Windows.
-If you just want to get it done check out the [Short version at the bottom.](#short-version)
+This page explains both the recommended installer and the manual installation method.
+
+> **Recommended: use the PriceDB installer.** Open PowerShell and run:
+>
+> ```powershell
+> irm https://raw.githubusercontent.com/TF2-Price-DB/pdbautobot-installer/main/installer-windows.ps1 | iex
+> ```
+>
+> It installs the required tools when needed, builds PriceDB Autobot, creates `ecosystem.json`, and guides you to choose an installation folder. After it completes, configure `ecosystem.json`, generate your PriceDB options file at [EasyConfig](https://tf2autobot-easy-config.vercel.app/generate?bot=PriceDB), save it as `files/<STEAM_ACCOUNT_NAME>/options.json`, then start with `pm2 start ecosystem.json`.
+
+The manual instructions below are retained for advanced users, recovery work, and installations where the script cannot be used.
 # Downloading and installing the required programs
 
 ## Git
@@ -16,7 +25,7 @@ NodeJS is required to run the bot.
 
 Download the LTS version from https://nodejs.org/.
 
-Make sure its v22 or newer!
+Use Node.js 24 LTS where possible. Node.js 22 is the minimum supported version; do not use Node.js 26.
 
 # Downloading the bot
 Now that you have all the required programs installed we can start with downloading the bot itself.
@@ -69,7 +78,7 @@ Now type in the following commands:
 
 `npm install typescript@latest -g`
 
-`npm install --no-audit`
+`npm ci --no-audit`
 
 `npm run build`
 

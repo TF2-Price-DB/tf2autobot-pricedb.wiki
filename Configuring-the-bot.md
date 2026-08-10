@@ -1,12 +1,12 @@
 Now that you have downloaded and installed the bot you can start configuring your bot.
 
+> **Recommended quick setup:** If you installed with the [PriceDB installer](Downloading-the-bot-on-Windows) it has already built the bot and created `ecosystem.json`. Edit that file with your account credentials, then generate a PriceDB-ready `options.json` with [TF2Autobot EasyConfig](https://tf2autobot-easy-config.vercel.app/generate?bot=PriceDB). Save the generated file as `files/<STEAM_ACCOUNT_NAME>/options.json`, start the bot with PM2, and use the detailed manual reference below whenever you need to configure individual variables.
+
+> **Manual configuration:** The remainder of this page remains the detailed environment-variable reference for manual installations and advanced changes. Always compare your file with the current [`template.ecosystem.json`](https://github.com/TF2-Price-DB/tf2autobot-pricedb/blob/master/template.ecosystem.json) after updating.
+
 First, we will set up the environment file, which you will use to configure the bot to your needs.
 
 # Environment File and Environment Variables
-
-<!--
-**Optional:** You can use this [generator](https://ecosystem.autobot.tf/) - credit to [mabdu11ah](https://github.com/mabdu11ah)
--->
 
 ## - Linux
 <details>
@@ -88,7 +88,7 @@ The content of `ecosystem.json` file:
 }
 ```
 
-Modify the [template.ecosystem.json](https://github.com/idinium96/tf2autobot/blob/master/template.ecosystem.json) file found in your `tf2autobot/` folder, renaming it to `ecosystem.json`. This file will be the file you edit when you want to configure your bot, using the below variables.
+Modify the [template.ecosystem.json](https://github.com/TF2-Price-DB/tf2autobot-pricedb/blob/master/template.ecosystem.json) file found in your `tf2autobot-pricedb/` folder, renaming it to `ecosystem.json`. This file will be the file you edit when you want to configure your bot, using the below variables.
 
 <details>
 <summary>ECOSYSTEM.JSON FOR TWO BOTS</summary>
@@ -499,7 +499,7 @@ The time settings listed here will be used in the `!time` command as well as in 
 | Variable | Type | Default | Description |
 | :----: | :--: | :-----: | :---------- |
 |   `DEBUG`    | `boolean` | `true`  | If set to `true`, the bot will log any errors that occur into the console. |
-| `DEBUG_FILE` | `boolean` | `true`  | If set to `true`, the bot will log any errors that occur to a file. This file can be later be used to create a GitHub [issue](https://github.com/idinium96/tf2autobot/issues/new/choose) to report any issues to the developers. |
+| `DEBUG_FILE` | `boolean` | `true`  | If set to `true`, the bot logs errors to a file that can help when reporting an issue in the [PriceDB Autobot repository](https://github.com/TF2-Price-DB/tf2autobot-pricedb/issues). |
 | `ENABLE_SAVE_LOG_FILE` | `boolean` | `true`  | Set to `false` if you don't want the bot to save log files, but before that, [read this](https://github.com/TF2Autobot/tf2autobot/pull/1119). |
 
 
@@ -528,4 +528,4 @@ Each of the following paths can be appended to the HTTP API URL.
 
 # Done?
 
-Then the next step will be to run the bot for the first time ([Windows](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Running-the-bot-on-Windows) | [Linux](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Running-the-bot-on-Linux)) to get your [`options.json`](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Library#optionsjson-content-) generated, and then you can proceed to [configure your options.json file](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Configure-your-options.json-file)
+Next, generate an `options.json` file with [TF2Autobot EasyConfig for PriceDB](https://tf2autobot-easy-config.vercel.app/generate?bot=PriceDB), save it as `files/<STEAM_ACCOUNT_NAME>/options.json`, and then follow [Configure your options.json file](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Configure-your-options.json-file). You can alternatively start the bot once to create a default options file and edit it manually.

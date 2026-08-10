@@ -1,3 +1,9 @@
+# Running PriceDB Autobot using Docker
+
+> **Unsupported:** PriceDB Autobot does not publish a tested Docker image. The commands below were written for an upstream image and must not be used to deploy PriceDB Autobot. Use the [Windows installer](Downloading-the-bot-on-Windows) or [Linux installer](Downloading-the-bot-on-Linux) for supported installations.
+
+> The remaining page is retained as background material for experienced operators designing their own private image. A custom image must build from `https://github.com/TF2-Price-DB/tf2autobot-pricedb`, persist `files/<STEAM_ACCOUNT_NAME>/`, and use the current environment templates. PriceDB does not support custom Docker deployments.
+
 <!--- Sidebar --->
 # Table of Contents
 - [What is Docker?](#what-is-docker-)

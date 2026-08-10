@@ -1,8 +1,16 @@
-For this guide, we will assume you are using Ubuntu distro, with a **username `ubuntu`**. If you are using a different Linux distro you will have to look up the specific commands yourself. 
+This page explains both the recommended installer and the manual installation method.
 
-You can find the short section with all the commands at the [bottom section](#short-section)
+> **Recommended: use the PriceDB installer.** It supports Debian/Ubuntu, Fedora, and Arch-based distributions:
+>
+> ```bash
+> curl -fsSL https://raw.githubusercontent.com/TF2-Price-DB/pdbautobot-installer/main/installer-linux.sh | bash
+> ```
+>
+> The default installation folder is `~/tf2autobot-pricedb`. The script installs required tools when needed, builds the bot, and creates `ecosystem.json`. Next, configure that file, generate your PriceDB options file at [EasyConfig](https://tf2autobot-easy-config.vercel.app/generate?bot=PriceDB), save it as `files/<STEAM_ACCOUNT_NAME>/options.json`, then start with `pm2 start ecosystem.json`.
 
-Use your favorite SSH client ([PuTTY](https://www.putty.org/) or [Termius](https://www.termius.com/) or others) to log into your VPS or use the terminal if you are running a Raspberry Pi / Virtual Machine (VM).
+The manual instructions below are retained for advanced users, recovery work, and installations where the script cannot be used.
+
+For manual Linux installation, use your preferred terminal or SSH client.
 
 # Downloading and installing the compulsory programs
 ## Git
@@ -11,7 +19,7 @@ To install git type `sudo apt install git` into your terminal.
 ## NodeJS
 To install NodeJS type: 
 ```
-curl -sL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
@@ -26,7 +34,7 @@ Next, navigate to the `tf2autobot` folder by typing
 `cd tf2autobot-pricedb`
 
 Then, install the required NPM dependencies by typing
-`npm install --no-audit`
+`npm ci --no-audit`
 
 Lastly, compile the codes (to convert from TypeScript to JavaScript codes) by typing
 `npm run build`
@@ -34,11 +42,11 @@ Lastly, compile the codes (to convert from TypeScript to JavaScript codes) by ty
 # Short section
 ```
 sudo apt install git
-curl -sL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt-get install -y nodejs
 sudo npm install typescript@latest -g
 git clone https://github.com/TF2-Price-DB/tf2autobot-pricedb.git
 cd tf2autobot-pricedb
-npm install --no-audit
+npm ci --no-audit
 npm run build
 ```

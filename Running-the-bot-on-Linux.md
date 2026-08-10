@@ -1,28 +1,19 @@
+# Run PriceDB Autobot on Linux
+
 You will be running your bot using `pm2`. It is a daemon process manager that will help you manage and keep your application online 24/7. 
 You can learn more about it [here.](https://pm2.keymetrics.io/)
 
 # Installing PM2
 PM2 needs to be globally installed on your system, to do that type and run these commands:
 ```
-sudo npm install -g pm2
+npm install -g pm2
 ```
 
-You will also want to have your PM2 boot-up whenever you restart your server (assuming you've followed the instructions on the initial setup of your new VPS [here](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Getting-a-VPS#initial-setup-of-your-vps)).
-```
-sudo env PATH=$PATH:/usr/bin PM2_HOME=/home/ubuntu/.pm2 pm2 startup ubuntu -u ubuntu
-sudo chown ubuntu:ubuntu -R /home/ubuntu/
-```
-
-Or if your username is not `ubuntu`, replace `<username>` to whatever your username is:
-```
-sudo env PATH=$PATH:/usr/bin PM2_HOME=/home/<username>/.pm2 pm2 startup ubuntu -u <username>
-sudo chown <username>:<username> -R /home/<username>/
-```
-
+You will also want PM2 to start when the server restarts. Run `pm2 startup`, follow the command it prints for your user, then run `pm2 save`.
 # Starting up the bot for the first time
-- Navigate to the `tf2autobot` folder
+- Navigate to the `tf2autobot-pricedb` folder
 ```
-cd <path of your tf2autobot folder> // Example: cd tf2autobot
+cd <path of your tf2autobot-pricedb folder>
 ```
 
 - Start the bot with pm2, load your current environment file, and save the changes you made
