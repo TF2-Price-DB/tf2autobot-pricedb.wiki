@@ -77,6 +77,7 @@ The content of `ecosystem.json` file:
 
                 "ENABLE_HTTP_API": false,
                 "HTTP_API_PORT": 3001,
+                "API_KEY": "",
 
                 "IPC": false,
                 "TLS": false,
@@ -154,6 +155,7 @@ Modify the [template.ecosystem.json](https://github.com/TF2-Price-DB/tf2autobot-
 
                 "ENABLE_HTTP_API": false,
                 "HTTP_API_PORT": 3001,
+                "API_KEY": "",
 
                 "IPC": false,
                 "TLS": false,
@@ -219,6 +221,7 @@ Modify the [template.ecosystem.json](https://github.com/TF2-Price-DB/tf2autobot-
 
                 "ENABLE_HTTP_API": false,
                 "HTTP_API_PORT": 3002,
+                "API_KEY": "",
 
                 "IPC": false,
                 "TLS": false,
@@ -297,6 +300,7 @@ ENABLE_SAVE_LOG_FILE=true
 
 ENABLE_HTTP_API=false
 HTTP_API_PORT=3001
+API_KEY=""
 ```
 
 ### Please ensure that you have file extension viewing enabled in your Windows settings prior to continuing (click [here](https://www.howtogeek.com/205086/beginner-how-to-make-windows-show-file-extensions/) for more information).
@@ -503,9 +507,9 @@ The time settings listed here will be used in the `!time` command as well as in 
 | `ENABLE_SAVE_LOG_FILE` | `boolean` | `true`  | Set to `false` if you don't want the bot to save log files, but before that, [read this](https://github.com/TF2Autobot/tf2autobot/pull/1119). |
 
 
-## API
+## HTTP API
 
-The bot can expose an HTTP server to check for availability/health or uptime.
+The bot can expose an HTTP server for health checks, uptime, and authenticated trade-offer management.
 
 By default is disabled, and you might turn it on in case you are [running the bot with Docker](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Running-the-bot-using-docker) and check periodically if the bot is up and running.
 
@@ -516,7 +520,8 @@ When running, you can access it from `http://127.0.0.1:[HTTP_API_PORT]`. Below y
 | Variable | Type | Default | Description |
 | :----: | :--: | :-----: | :---------- |
 |     `ENABLE_HTTP_API`   | `boolean`| `false` | Read: [#413](https://github.com/TF2Autobot/tf2autobot/pull/413); Whether the API should be turned on. |
-|      `HTTP_API_PORT`    | `number` | `3001` | Defaults to a non-conflicting |
+|      `HTTP_API_PORT`    | `number` | `3001` | Port on which the HTTP API listens. Use a different port for each bot on the same host. |
+|      `API_KEY`    | `string` | `""` | Required for every `/api/trade` endpoint. Use a long, unique secret. An empty value leaves trade management unavailable. |
 
 Each of the following paths can be appended to the HTTP API URL.
 
@@ -524,6 +529,8 @@ Each of the following paths can be appended to the HTTP API URL.
 | :----: | :--: | :-----: |
 | `/health` | Check for health. Returns 200 OK if the bot is running. | `OK` |
 | `/uptime` | Get the current bot uptime, in seconds. | `{"uptime": 3600}` |
+
+See [HTTP trade API](HTTP-trade-API) for authentication, request bodies, offer-management routes, and deployment security.
 ---
 
 # Done?

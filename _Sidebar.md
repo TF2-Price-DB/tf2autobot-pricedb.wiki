@@ -25,6 +25,7 @@
 - [Removing items](Removing-items)
 - [Commands](Other-commands)
 - [Creating a custom pricer](Creating-a-custom-pricer)
+- [HTTP trade API](HTTP-trade-API)
 - [Updating the bot](Updating-the-bot)
 - [Maintaining polldata.json](Maintaining-polldata.json)
 

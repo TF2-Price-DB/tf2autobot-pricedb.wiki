@@ -18,6 +18,7 @@ This page contains common errors and ways to fix them.
       - [options.json](#error-in-optionsjson)
    - [Reason: Failed to accept mobile confirmation.](#reason-failed-to-accept-mobile-confirmation)
    - [warn: Socket connection error xhr poll error](#warn-socket-connection-error-xhr-poll-error)
+   - [Trade polling has had no successful poll](#trade-polling-has-had-no-successful-poll)
 
 # Startup errors
 ## Missing required environment variable
@@ -112,3 +113,9 @@ then
 node -v
 ```
 and make sure output starts with `v22` or higher.
+
+## Trade polling has had no successful poll
+
+Version 6.0.1 checks trade polling every 30 seconds. After two minutes without a successful poll (or five minutes while processing an offer), it requests up to two recovery polls. If those fail and Steam maintenance is not active, it asks the process manager to restart the bot.
+
+Check the surrounding logs for the Steam or network error that caused polling to stall. With PM2, confirm the process restarted with `pm2 list` and inspect `pm2 logs`; then investigate persistent Steam connectivity or authentication errors rather than repeatedly restarting it manually.

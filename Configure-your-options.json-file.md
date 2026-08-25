@@ -162,6 +162,7 @@ Click [`here`](https://github.com/TF2-Price-DB/tf2autobot-pricedb/wiki/Library#o
     - [`.halt`](#--halt-status)
 *   [`discordWebhook`](#%EF%B8%8F-discord-webhook-)
     -   `...`
+    -   [`.commandCards`](#--discord-command-cards-)
     -   [`.tradeSummary`](#--trade-summary-configuration-)
     -   [`.declinedTrade`](#--declined-trade-configuration-)
     -   [`.offerReview`](#--trade-offer-review-configuration-)
@@ -818,7 +819,7 @@ Property: `.sendStats`
 
 | Option | Type | Default | Description |
 | :----: | :--: | :-----: | :---------- |
-| `.enable` | `boolean` | `false` | Send the content of `!stats` command every specified hours below |
+| `.enable` | `boolean` | `false` | Send the statistics report at each configured time. When Discord webhook statistics are enabled, this is sent as a ledger card. |
 | `.time` | `string[]` | `[]` | Time (local/timezone - 24 hours) in `hour:minute` format. Example: ["T23:59"] will send at only 23:59 PM, everyday. **Please include that `"T"` in front of each time**, otherwise this wont work. If this is leave empty array (`[]`) but `.enable` is `true`, then it will use default `["T23:59", "T05:59", "T11:59", "T17:59"]`. |
 
 ---
@@ -1282,6 +1283,22 @@ Parent property: `discordWebhook`
 | `.avatarURL` | `string` | `""` | A URL to the image you'd like your bot to have when it sends a discord message. **This must be in URL form.** An example of how to obtain your bot's avatar from Steam: [Click here](https://gyazo.com/421792b5ea817c36054c7991fb18cdbc). |
 | `.embedColor` | `string` (number) | `""` | The color you'd like associated with your bot's discord messages. You can view the different colors at [spycolor.com](https://www.spycolor.com/). Copy the `Decimal value`. An example of this would be `16769280` for the color `#ffe100` |
 
+### - Discord command cards [^](#optionsjson-structure)
+Property: `.commandCards`
+
+These controls apply only to responses sent through the Discord bot interface. They do not change Steam-chat responses or webhook trade-summary cards. Set a command-specific setting to `false` to restore that command's legacy Discord response.
+
+| Option | Type | Default | Description |
+| :----: | :--: | :-----: | :---------- |
+| `.enable` | `boolean` | `true` | Master switch for all Discord command cards. |
+| `.text` | `boolean` | `true` | Rich text responses, including `!get`. |
+| `.showQualityBorders` | `boolean` | `true` | Show TF2-quality colour borders around item tiles. |
+| `.pure`, `.rate`, `.price`, `.sku`, `.stock`, `.pricelist`, `.trade` | `boolean` | `true` | Enable the card for the named command. |
+| `.get`, `.autokeys`, `.version` | `boolean` | `true` | Enable rich responses for these commands; setting one to `false` restores its legacy Discord output. |
+| `.stats` | `boolean` | `true` | Show the ledger-style statistics card when an administrator runs `!stats` from Discord. |
+
+The stats card shows raw and key-rate-converted profit for the last 24 hours and all time, a 14-day daily-profit chart, and accepted/declined/other trade counts. It reads `polldata.json`; a missing file prevents the stats response from being generated.
+
 #### Note on how to obtain your Discord Webhook URL
 
 Please view this [image](https://gyazo.com/90e9b16d7c54f1b4a96f95b9fae93187) for instructions on how to obtain your Discord Webhook URL. These settings would be set in your own personal Discord channel.
@@ -1434,8 +1451,10 @@ Property: `.sendStats`
 
 | Option | Type | Default | Description |
 | :----: | :--: | :-----: | :---------- |
-| `.enable` | `boolean` | `true` | If set to `false`, the bot will send stats through Steam chat. Otherwise, the bot will send stats to Discord ([`statistics.autoSendStats.enable`](#--automatic-sending-stats--) must be `true` and [`statistics.autoSendStats.time`](#--automatic-sending-stats--) is empty or filled).|
-|   `.url`   | `string`  | `""` | The [Discord Webhook URL](#note-on-how-to-obtain-your-discord-webhook-url) you'd for the stats to be sent to. |
+| `.enable` | `boolean` | `true` | If set to `false`, the bot sends statistics through Steam chat. Otherwise, it sends a Discord ledger card when [`statistics.sendStats.enable`](#--automatic-sending-stats--) is `true`. |
+|   `.url`   | `string`  | `""` | The [Discord Webhook URL](#note-on-how-to-obtain-your-discord-webhook-url) for the statistics card. |
+
+The webhook card includes 24-hour and all-time profit, a 14-day daily-profit chart, and trade outcomes. It requires readable `polldata.json`; it may label profit figures as estimates when a trade cannot be valued exactly.
 
 ---
 
