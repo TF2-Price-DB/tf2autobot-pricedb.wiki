@@ -448,9 +448,17 @@ property: `pricelist.partialPriceUpdate`
 
 | Option | Type | Default | Description |
 | :----: | :--: | :-----: | :---------- |
-| `.enable` | `boolean` | `true`  | Enables PriceDB's partial-price-update protection. Disable it only if you do not want queued purchase protection. |
-| `.thresholdInSeconds` | `integer` | `604800`  | Default value is 7 days. Minimum you can set here is only 1 day (86400 seconds). |
-| `.excludeSKU` | `string[]` | `[]`  | By default, this value is an empty string, but Mann Co. Supply Crate Key will always excluded. |
+| `.enable` | `boolean` | `false`  | Enables PriceDB's partial-price-update protection. |
+| `.thresholdInSeconds` | `integer` | `604800`  | Purchase protection expires after this many seconds (7 days by default). Set `-1` for no time-based expiry. Other finite values must be at least `86400` (1 day). |
+| `.excludeSKU` | `string[]` | `[]`  | SKUs excluded from PPU. Mann Co. Supply Crate Key is always excluded. |
+| `.removeMaxRestriction` | `boolean` | `false` | Allow PPU for entries whose maximum stock is not 1. |
+| `.maxProtectedUnits` | `integer` | `-1` | When `.removeMaxRestriction` is enabled, limit protection to this many tradable units. `-1` means no unit limit. |
+| `.minProfitScrap` | `number` | `1` | Sell-price floor above the oldest recorded purchase cost, or the current buy price when no purchase record exists, in scrap. Set `0` to protect only that cost. |
+| `.stockGracePeriodSeconds` | `integer` | `3600` | Continue considering an item recently in stock for this many seconds after it leaves tradable stock. |
+
+`-1` for `.thresholdInSeconds` disables only the time limit; stock, SKU exclusion, and unit-limit rules still apply. It does not restore purchase records already expired under an earlier finite threshold.
+
+`!ppurecalc` is a force recalculation. It uses each item's oldest retained purchase record, even if that record is older than the configured threshold, and may raise the current sell price. It does not rewrite purchase history.
 
 ### - Filter can't afford to buy 🔁 [^](#optionsjson-structure)
 property: `.filterCantAfford`
