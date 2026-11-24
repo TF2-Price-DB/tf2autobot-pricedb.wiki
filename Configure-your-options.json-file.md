@@ -308,18 +308,9 @@ To set your ECP text to bold you would change the below in your `options.json`:
 | `miscSettings.ecp.useBoldChars` | `boolean` | `true` | Set to `true` if you want to have the ECP characters to be bold on the listing. |
 | `miscSettings.ecp.useWordSwap` | `boolean` | `true` | Set to `true` if you want to switch from specialised_killstreak_name to specks_name |
 
-### PriceDB Store / crit.tf
+### everyday.tf
 
-To enable the PriceDB Store integration, set `PRICEDB_STORE_API_KEY` in `ecosystem.json` and add the following under `miscSettings`:
-
-```json
-"pricedbStore": {
-    "enable": true,
-    "enableInventoryRefresh": true
-}
-```
-
-Use `%pricedb_store%` in a listing message to show the friendly store URL. See [Commands](Other-commands) for the available crit.tf administrator commands.
+The everyday.tf integration is enabled by default. Set `EVERY_DAY_ENABLE=false` to disable it or supply an existing key with `EVERY_DAY_API_KEY`. See [Commands](Other-commands#everydaytf) for the `!edy` commands.
 
 ### Mannco.store
 
@@ -764,7 +755,7 @@ Parent property key: `details`
 -   `%max_stock%` - An item's maximum stock.
 -   `%amount_trade%` - How much of an item can be traded.
 -   `%keyPrice%` - The current key rate (selling price). If the item's selling price is above one key, this parameter will be displayed as `Key rate: x ref/key`. Otherwise, this parameter will not be shown on listings
--   `%pricedb_store%` - displays the URL of the bot's PriceDB store.
+-   `%everyday_listing%` - links to the item's everyday.tf page.
 -   `%pricedb_item%` - displays the URL of the item. 
 -   `%uses%` - Display `(𝗢𝗡𝗟𝗬 𝗪𝗜𝗧𝗛 𝟱x 𝗨𝗦𝗘𝗦)` on Dueling Mini-Game listings if [`miscSettings.checkUses.duel`](#--full-uses-check-%EF%B8%8F-) is set to `true`, and `(𝗢𝗡𝗟𝗬 𝗪𝗜𝗧𝗛 𝟐𝟱x 𝗨𝗦𝗘𝗦)` on Noise Maker listings if [`miscSettings.checkUses.noiseMaker`](#--full-uses-check-%EF%B8%8F-) is set to `true`. It is recommended to only place this on buy listings (`details.buy`). On other items, this parameter output will be an empty string (show nothing).
 

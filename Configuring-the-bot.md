@@ -40,7 +40,7 @@ The content of `ecosystem.json` file:
 
                 "BPTF_ACCESS_TOKEN": "",
                 "BPTF_API_KEY": "",
-                "PRICEDB_STORE_API_KEY": "",
+                "EVERY_DAY_API_KEY": "",
                 "USERAGENT_HEADER_CUSTOM": "",
                 "USERAGENT_HEADER_SHOW_VERSION": false,
 
@@ -118,7 +118,7 @@ Modify the [template.ecosystem.json](https://github.com/TF2-Price-DB/tf2autobot-
 
                 "BPTF_ACCESS_TOKEN": "",
                 "BPTF_API_KEY": "",
-                "PRICEDB_STORE_API_KEY": "",
+                "EVERY_DAY_API_KEY": "",
                 "USERAGENT_HEADER_CUSTOM": "",
                 "USERAGENT_HEADER_SHOW_VERSION": false,
 
@@ -184,7 +184,7 @@ Modify the [template.ecosystem.json](https://github.com/TF2-Price-DB/tf2autobot-
 
                 "BPTF_ACCESS_TOKEN": "",
                 "BPTF_API_KEY": "",
-                "PRICEDB_STORE_API_KEY": "",
+                "EVERY_DAY_API_KEY": "",
                 "USERAGENT_HEADER_CUSTOM": "",
                 "USERAGENT_HEADER_SHOW_VERSION": false,
 
@@ -264,7 +264,7 @@ STEAM_API_KEY=""
 
 BPTF_ACCESS_TOKEN=""
 BPTF_API_KEY=""
-PRICEDB_STORE_API_KEY=""
+EVERY_DAY_API_KEY=""
 USERAGENT_HEADER_CUSTOM=""
 USERAGENT_HEADER_SHOW_VERSION=false
 

@@ -9,16 +9,15 @@ Use your configured Steam command prefix (normally `!`). Commands that change co
 - `!updaterepo` is available only when the bot meets the [update requirements](Updating-the-bot).
 - `!config`, `!options`, `!backup`, and `!clearArray` update or inspect `options.json`; use them carefully and keep a backup.
 
-## PriceDB Store / crit.tf
+## everyday.tf
 
-Set `PRICEDB_STORE_API_KEY` and enable the PriceDB Store option before using these administrator commands:
+Use `!edy` to open the bot's everyday.tf inventory. The following commands require an administrator:
 
-- `!crittfgroup` — show the store group, members, and friendly store URL.
-- `!crittfinvite <steamID>` — invite a Steam user to the store group.
-- `!crittfinvites` — list received group invitations.
-- `!crittfaccept <groupId>` — accept a group invitation.
+- `!edylist` shows active auctions. Filter by `assetid=`, `sku=`, or `name=`, or use `page=` to see more results.
+- `!edyadd sku=<sku>&hours=2&start.keys=50&end.keys=42` starts an auction. Optional `start.metal` and `end.metal` are in refined. Omit the start price to use the current EveryDay listing price.
+- `!edydel sku=<sku>` cancels an auction.
 
-Use `%pricedb_store%` in listing text to display the friendly store URL.
+Use `assetid=`, `sku=`, or `name=` to choose an item. SKU and name select the oldest eligible copy for create or cancel. Use `assetid=` to choose a different copy. Use `%everyday_listing%` in listing text to link to the item's everyday.tf page.
 
 ## Mannco.store
 
